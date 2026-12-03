@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="College Events Management - discover, schedule and register for college fest events." />
+  <title>College Events Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="site-header">
+    <a href="#home" class="brand" data-link>
+      <span class="brand-logo">🎉</span>
+      <span class="brand-text">College Events <b>Management</b></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" data-link>Home</a>
+      <a href="#about" data-link>About</a>
+      <a href="#events" data-link>Events</a>
+      <a href="#schedule" data-link>Schedule</a>
+      <a href="#register" data-link class="nav-cta">Register</a>
+      <a href="#contact" data-link>Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== PAGE 1: HOME ========== -->
+    <section class="page" id="home">
+      <div class="hero">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="hero-inner">
+          <p class="pill">🎓 Annual College Fest 2027</p>
+          <h1>Where Campus <span class="grad">Comes Alive!</span></h1>
+          <p class="lead">Music, tech, art, sports and more. Explore events, plan your days and register in seconds.</p>
+          <div class="hero-btns">
+            <a href="#register" data-link class="btn btn-primary">Register Now</a>
+            <a href="#events" data-link class="btn btn-ghost">Explore Events</a>
+          </div>
+          <div class="countdown" id="countdown" aria-label="Countdown to fest">
+            <div><span id="cdDays">00</span><small>Days</small></div>
+            <div><span id="cdHours">00</span><small>Hours</small></div>
+            <div><span id="cdMins">00</span><small>Mins</small></div>
+            <div><span id="cdSecs">00</span><small>Secs</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats">
+          <div class="stat s1"><b data-count="25">0</b><span>Events</span></div>
+          <div class="stat s2"><b data-count="3">0</b><span>Days of Fun</span></div>
+          <div class="stat s3"><b data-count="40">0</b><span>Colleges</span></div>
+          <div class="stat s4"><b data-count="5000">0</b><span>Participants</span></div>
+        </div>
+
+        <h2 class="section-title">Featured Events</h2>
+        <div class="grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 2: ABOUT ========== -->
+    <section class="page" id="about">
+      <div class="page-banner"><h1>About Us</h1><p>The team and the idea behind the fest.</p></div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="card">
+            <h3>🎯 Our Mission</h3>
+            <p>College Events Management brings every campus event into one simple place, so students can discover what is happening, plan their days and register without paperwork.</p>
+          </div>
+          <div class="card">
+            <h3>🌈 What We Offer</h3>
+            <p>Cultural nights, technical contests, sports meets, workshops and competitions, run by student volunteers and guided by faculty coordinators.</p>
+          </div>
+          <div class="card">
+            <h3>🤝 Join Us</h3>
+            <p>Want to volunteer or sponsor? Head to the Contact page and tell us how you would like to help.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Meet the Organizers</h2>
+        <div class="grid team">
+          <div class="person"><div class="avatar a1">AS</div><h4>Aarav Sharma</h4><p>Festival Head</p></div>
+          <div class="person"><div class="avatar a2">PN</div><h4>Priya Nair</h4><p>Cultural Lead</p></div>
+          <div class="person"><div class="avatar a3">RK</div><h4>Rohan Kapoor</h4><p>Tech Lead</p></div>
+          <div class="person"><div class="avatar a4">MI</div><h4>Meera Iyer</h4><p>Sponsorship</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 3: EVENTS ========== -->
+    <section class="page" id="events">
+      <div class="page-banner"><h1>Events</h1><p>Find something that fits your talent.</p></div>
+      <div class="container">
+        <div class="toolbar">
+          <input type="search" id="eventSearch" placeholder="🔍 Search events..." aria-label="Search events" />
+          <div class="filters" id="eventFilters"></div>
+        </div>
+        <div class="grid" id="eventsGrid"></div>
+        <p class="empty" id="eventsEmpty" hidden>No events match your search.</p>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 4: SCHEDULE ========== -->
+    <section class="page" id="schedule">
+      <div class="page-banner"><h1>Schedule</h1><p>Plan your three days.</p></div>
+      <div class="container">
+        <div class="tabs" id="scheduleTabs"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 5: REGISTER ========== -->
+    <section class="page" id="register">
+      <div class="page-banner"><h1>Register</h1><p>Grab your spot. It takes under a minute.</p></div>
+      <div class="container">
+        <div class="register-layout">
+          <form class="card form" id="regForm" novalidate>
+            <h3>Registration Form</h3>
+
+            <label>Full Name
+              <input type="text" name="name" required minlength="2" placeholder="Your full name" />
+              <small class="err"></small>
+            </label>
+
+            <label>Email
+              <input type="email" name="email" required placeholder="you@college.edu" />
+              <small class="err"></small>
+            </label>
+
+            <label>Phone
+              <input type="tel" name="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" />
+              <small class="err"></small>
+            </label>
+
+            <div class="row">
+              <label>College
+                <input type="text" name="college" required placeholder="College name" />
+                <small class="err"></small>
+              </label>
+              <label>Year
+                <select name="year" required>
+                  <option value="">Select</option>
+                  <option>1st Year</option><option>2nd Year</option>
+                  <option>3rd Year</option><option>4th Year</option>
+                </select>
+                <small class="err"></small>
+              </label>
+            </div>
+
+            <label>Event
+              <select name="event" id="eventSelect" required></select>
+              <small class="err"></small>
+            </label>
+
+            <label>Participation
+              <select name="type" required>
+                <option value="Solo">Solo</option>
+                <option value="Team">Team</option>
+              </select>
+            </label>
+
+            <label>Anything else? (optional)
+              <textarea name="notes" rows="3" placeholder="Special requirements, team members..."></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit Registration</button>
+            <p class="form-msg" id="regMsg" role="status"></p>
+          </form>
+
+          <aside class="card saved">
+            <div class="saved-head">
+              <h3>Saved Registrations <span class="count" id="regCount">0</span></h3>
+              <div class="saved-actions">
+                <button class="btn btn-small" id="exportBtn">⬇ CSV</button>
+                <button class="btn btn-small btn-danger" id="clearBtn">Clear all</button>
+              </div>
+            </div>
+            <p class="hint">Submissions are saved in this browser (localStorage).</p>
+            <div id="regList" class="reg-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE 6: CONTACT ========== -->
+    <section class="page" id="contact">
+      <div class="page-banner"><h1>Contact</h1><p>Questions, sponsorships or volunteering? Say hello.</p></div>
+      <div class="container">
+        <div class="contact-layout">
+          <div class="card info">
+            <h3>Get in Touch</h3>
+            <p>📍 Student Activity Centre, Main Campus</p>
+            <p>📧 events@college.edu</p>
+            <p>📞 +91 98765 43210</p>
+            <p>🕘 Mon to Sat, 10 AM to 5 PM</p>
+            <div class="faq">
+              <details><summary>Is there a registration fee?</summary><p>Most events are free. Premium workshops may have a small fee.</p></details>
+              <details><summary>Can I join more than one event?</summary><p>Yes, as long as the timings do not clash. Check the Schedule page.</p></details>
+              <details><summary>Do I need to bring an ID card?</summary><p>Yes, your college ID is required at entry.</p></details>
+            </div>
+          </div>
+
+          <form class="card form" id="contactForm" novalidate>
+            <h3>Send a Message</h3>
+            <label>Name<input type="text" name="name" required /><small class="err"></small></label>
+            <label>Email<input type="email" name="email" required /><small class="err"></small></label>
+            <label>Message<textarea name="message" rows="5" required minlength="10"></textarea><small class="err"></small></label>
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            <p class="form-msg" id="contactMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> College Events Management. Made with 💜 by students.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
